@@ -1,0 +1,18 @@
+name: Pull and Push Image
+on:
+  workflow_dispatch:
+
+jobs:
+  pull-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull from Docker Hub
+        run: docker pull gradescope/auto-builds:ubuntu-18.04
+
+      - name: Login to Aliyun ACR
+        run: docker login registry.cn-hangzhou.aliyuncs.com -u "${{ secrets.ALIYUN_USER }}" -p "${{ secrets.ALIYUN_PASS }}"
+
+      - name: Tag and Push to Aliyun
+        run: |
+          docker tag gradescope/auto-builds:ubuntu-18.04 registry.cn-hangzhou.aliyuncs.com/wty_dockerspace/gradescope:ubuntu-18.04
+          docker push registry.cn-hangzhou.aliyuncs.com/wty_dockerspace/gradescope:ubuntu-18.04
